@@ -1,0 +1,37 @@
+/* Favicon menu: the painted icon sits top right; links slide out on hover, focus or tap. */
+.top nav.nav { position: relative; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; margin-left: auto; }
+.top nav.nav .menu {
+  width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; flex: none;
+  border-radius: 50%; transition: transform 0.6s ease;
+}
+.top nav.nav .menu img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 10px rgba(5, 20, 35, 0.45)); }
+.top nav.nav .menu:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+.top nav.nav .links { display: flex; align-items: center; gap: 0 2px; }
+.top nav.nav .links a {
+  opacity: 0; transform: translateX(14px); pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.top nav.nav .links a:nth-child(4) { transition-delay: 0.04s; }
+.top nav.nav .links a:nth-child(3) { transition-delay: 0.08s; }
+.top nav.nav .links a:nth-child(2) { transition-delay: 0.12s; }
+.top nav.nav .links a:nth-child(1) { transition-delay: 0.16s; }
+.top nav.nav:hover .menu, .top nav.nav.open .menu { transform: rotate(-12deg) scale(1.06); }
+.top nav.nav:hover .links a, .top nav.nav:focus-within .links a, .top nav.nav.open .links a {
+  opacity: 0.85; transform: none; pointer-events: auto;
+}
+.top nav.nav .links a:hover, .top nav.nav .links a:focus-visible,
+.top nav.nav:hover .links a[aria-current], .top nav.nav.open .links a[aria-current], .top nav.nav:focus-within .links a[aria-current] { opacity: 1; }
+@media (max-width: 760px) {
+  .top nav.nav .links {
+    position: absolute; top: 62px; right: 0; flex-direction: column; align-items: flex-end;
+    padding: 8px 14px; background: rgba(14, 32, 52, 0.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    visibility: hidden; transition: visibility 0s linear 0.45s;
+  }
+  .top nav.nav:focus-within .links, .top nav.nav.open .links { visibility: visible; transition-delay: 0s; }
+  .top nav.nav .links a { transform: translateY(-8px); }
+}
+@media (hover: none) {
+  .top nav.nav:hover .links a { opacity: 0; pointer-events: none; }
+  .top nav.nav.open .links a, .top nav.nav:focus-within .links a { opacity: 0.85; pointer-events: auto; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .top nav.nav .menu, .top nav.nav .links a { transition: none !important; } }

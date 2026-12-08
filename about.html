@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="menu.css" />
   </head>
   <body data-bg="leaves">
     <video class="bgv on" src="media/leaves.mp4" poster="media/leaves-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -20,11 +21,14 @@
     <header class="top">
       <a class="logo" href="/">memory lane</a>
       <nav class="nav" aria-label="Main">
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><img src="assets/favicon-192.png" alt="" width="56" height="56"></button>
+        <div class="links" id="menu-links">
         <a href="/">home</a>
         <a href="/about.html" aria-current="page">about</a>
         <a href="/#practice">practice</a>
         <a href="/events.html">events</a>
         <a href="/#contact">contact</a>
+        </div>
       </nav>
     </header>
 
@@ -52,5 +56,6 @@
     <script>
       requestAnimationFrame(() => document.querySelectorAll(".rise").forEach((el) => el.classList.add("in")));
     </script>
+    <script src="menu.js"></script>
   </body>
 </html>

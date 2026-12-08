@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="menu.css" />
   </head>
   <body>
     <div aria-hidden="true">
@@ -28,11 +29,14 @@
     <header class="top">
       <a class="logo" href="#home">memory lane</a>
       <nav class="nav" aria-label="Main">
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><img src="assets/favicon-192.png" alt="" width="56" height="56"></button>
+        <div class="links" id="menu-links">
         <a href="#home">home</a>
         <a href="/about.html">about</a>
         <a href="#practice">practice</a>
         <a href="/events.html">events</a>
         <a href="#contact">contact</a>
+        </div>
       </nav>
     </header>
 
@@ -244,5 +248,6 @@
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
     <script src="calendar.js"></script>
     <script src="app.js"></script>
+    <script src="menu.js"></script>
   </body>
 </html>
