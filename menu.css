@@ -35,3 +35,8 @@
   .top nav.nav.open .links a, .top nav.nav:focus-within .links a { opacity: 0.85; pointer-events: auto; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .top nav.nav .menu, .top nav.nav .links a { transition: none !important; } }
+
+/* Balloon transition between pages */
+.balloon { position: fixed; z-index: 50; pointer-events: none; transform-origin: 50% 50%; max-width: none; filter: drop-shadow(0 20px 40px rgba(5, 20, 35, 0.4)); }
+html.popping body { visibility: hidden; }
+html.popping .balloon { visibility: visible; }
