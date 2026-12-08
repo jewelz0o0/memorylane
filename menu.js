@@ -45,10 +45,30 @@
 
   // picking a link: the icon swells to fill the page, then the new page pops in
   nav.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", (e) => {
-    if (calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return set(false);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return set(false);
     e.preventDefault();
+    a.blur(); btn.blur();
     const url = new URL(a.href, location.href);
     const samePage = url.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "");
+    const arrive = () => {
+      if (samePage) {
+        if (url.hash) { const t = document.querySelector(url.hash); history.replaceState(null, "", url.hash); if (t) t.scrollIntoView({ behavior: "auto" }); else scrollTo(0, 0); }
+        else { history.replaceState(null, "", url.pathname); scrollTo(0, 0); }
+      } else location.href = url.href;
+    };
+    if (calm) {
+      // Reduce Motion: the whole icon fades in at the centre, rests, then fades away; no zooming
+      set(false);
+      const { b, D } = makeBalloon();
+      const fit = (Math.min(innerWidth, innerHeight) * 0.72) / D;
+      b.style.transform = `scale(${fit})`;
+      const show = b.animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 1 }], { duration: 1500, fill: "forwards" });
+      show.onfinish = () => {
+        if (samePage) { arrive(); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).onfinish = () => b.remove(); }
+        else arrive();
+      };
+      return;
+    }
     const r = btn.getBoundingClientRect();
     const { b, D } = makeBalloon();
     const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
@@ -64,14 +84,8 @@
        { transform: "translate(0,0) scale(1) rotate(3deg)" }],
       { duration: 3000, fill: "forwards" });
     grow.onfinish = () => {
-      if (samePage) {
-        if (url.hash) { const t = document.querySelector(url.hash); history.replaceState(null, "", url.hash); if (t) t.scrollIntoView({ behavior: "auto" }); else scrollTo(0, 0); }
-        else { history.replaceState(null, "", url.pathname); scrollTo(0, 0); }
-        setTimeout(() => pop(b), 150);
-      } else {
-        try { sessionStorage.setItem("mlPop", "1"); } catch (err) {}
-        location.href = url.href;
-      }
+      if (samePage) { arrive(); setTimeout(() => pop(b), 150); }
+      else { try { sessionStorage.setItem("mlPop", "1"); } catch (err) {} arrive(); }
     };
   }));
 })();
