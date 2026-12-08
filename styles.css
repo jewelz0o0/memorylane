@@ -149,6 +149,7 @@ body[data-bg="foam"] .shade::after, body[data-bg="leaves"] .shade::after { opaci
 .foot li { display: flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 760px) {
+  .screen { padding-top: 128px; }
   .next { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .next video { justify-self: center; width: min(78vw, 300px); }
   .ideas { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }

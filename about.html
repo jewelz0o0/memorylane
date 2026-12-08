@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About · Memory Lane Yoga</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-bg="leaves">
+    <video class="bgv on" src="media/leaves.mp4" poster="media/leaves-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="shade"></div>
+
+    <header class="top">
+      <a class="logo" href="/">memory lane</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">home</a>
+        <a href="/about.html" aria-current="page">about</a>
+        <a href="/#practice">practice</a>
+        <a href="/events.html">events</a>
+        <a href="/#contact">contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="screen about">
+        <div class="inner rise">
+          <h1 class="serif" style="font-size:clamp(44px,7vw,84px)">about</h1>
+          <div class="story">
+            <p>Memory Lane Yoga is a space rooted in presence, play, curiosity, and clarity. The name comes from my fascination with memory and the idea that life is really an amalgamation of moments, sensations, and experiences that stay with us. &lsquo;Memory Lane&rsquo; also carries a nostalgic feeling of being a kid again: adventurous, playful, connected, and fully immersed in the moment.</p>
+            <p>That&rsquo;s what I want the space to feel like. A place where slowing down becomes natural, where intentional movement and deep breath create room to reconnect with ourselves, each other, and the world around us.</p>
+            <p>There&rsquo;s also a deeper yogic philosophy woven into it. <em>Vidya</em> can be understood as clear seeing or true understanding, a kind of remembering of our deeper nature and interconnectedness. The concept of <em>smriti</em>, meaning remembrance, also speaks to this idea of returning to our inherent wisdom. Through intentional movement and attention, the practice becomes a way of remembering what has always been here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <ul>
+        <li><a href="mailto:juliascott515@gmail.com">juliascott515@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/memorylaneyoga/" rel="noopener noreferrer" target="_blank">instagram</a></li>
+        <li><a href="https://memorylan3.substack.com/" rel="noopener noreferrer" target="_blank">substack</a></li>
+      </ul>
+      san francisco
+    </footer>
+    <script>
+      requestAnimationFrame(() => document.querySelectorAll(".rise").forEach((el) => el.classList.add("in")));
+    </script>
+  </body>
+</html>
