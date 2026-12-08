@@ -8,145 +8,81 @@
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main id="site" class="site">
-      <header class="topbar">
-        <div class="wrap topbar__inner">
-          <a href="#home" class="topbar__brand">Memory Lane Yoga</a>
-          <nav class="topbar__nav" aria-label="Primary">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#practice">Practice</a>
-            <a href="/events.html">Events</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <a href="#contact" class="btn btn--organic">Get In Touch</a>
-        </div>
-      </header>
+    <video class="bgv" src="media/water.mp4" poster="media/water-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="shade"></div>
 
-      <section id="home" class="hero">
-        <div class="wrap hero__inner">
-          <h1 class="hero__headline">Clarity Through Movement</h1>
-          <div class="hero__photo">
-            <img
-              src="assets/hero-forest.png"
-              width="1024"
-              height="964"
-              alt="Sunlit trees and pond with lily pads"
-            />
-          </div>
-          <p class="hero__intro">
-            <em
-              >Memory Lane Yoga is where presence and play meet, creating space to expand yourself and grow your
-              roots.</em
-            >
-          </p>
+    <header class="top">
+      <a class="logo" href="#home">memory lane</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#home">home</a>
+        <a href="#about">about</a>
+        <a href="#practice">practice</a>
+        <a href="/events.html">events</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </header>
+
+    <main id="site">
+      <section id="home" class="screen open">
+        <div class="rise">
+          <h1 class="serif">clarity through movement</h1>
+          <p>memory lane yoga is where presence and play meet, creating space to expand yourself and grow your roots.</p>
+          <span class="down" aria-hidden="true"></span>
         </div>
       </section>
 
-      <section id="about" class="section section--about">
-        <div class="wrap">
-          <h2 class="section__title">About</h2>
-          <div class="rule"></div>
+      <section class="screen" aria-labelledby="next-heading">
+        <div class="inner next rise">
+          <video class="photo" src="media/kindred-canvas.mp4" poster="media/kindred-canvas-poster.jpg" autoplay muted loop playsinline aria-label="Stop-motion flyer for Kindred Canvas"></video>
+          <div>
+            <p class="label">coming up</p>
+            <h2 class="serif" id="next-heading">kindred canvas</h2>
+            <p class="soft">a community art show &nbsp;·&nbsp; saturday, january 9, 4–8pm &nbsp;·&nbsp; 245 dolores st</p>
+            <a class="link" href="/events.html">see the event</a>
+          </div>
+        </div>
+      </section>
 
-          <div class="grid-about">
-            <article class="card-about">
-              <div class="card-about__img">
-                <img
-                  src="assets/about-col1.png"
-                  alt="Colored light and shadow on a wall"
-                  width="768"
-                  height="1024"
-                  loading="lazy"
-                />
-              </div>
-              <h3 class="card-about__title">Presence Meets Play</h3>
-              <p class="card-about__text">
-                Discover how to reconnect with the essence of playfulness through intentional movement and curiosity.
-              </p>
+      <section id="about" class="screen about" aria-labelledby="about-heading">
+        <div class="inner rise">
+          <h2 class="serif" id="about-heading">about</h2>
+          <div class="ideas">
+            <article>
+              <img class="photo" src="assets/about-col1.png" alt="Colored light and shadow on a wall" width="768" height="1024" loading="lazy" />
+              <h3>presence meets play</h3>
+              <p>Discover how to reconnect with the essence of playfulness through intentional movement and curiosity.</p>
             </article>
-            <article class="card-about">
-              <div class="card-about__img">
-                <img
-                  src="assets/about-col2.png"
-                  alt="Ornate dome ceiling with geometric patterns"
-                  width="763"
-                  height="1024"
-                  loading="lazy"
-                />
-              </div>
-              <h3 class="card-about__title">Return to Your Heart</h3>
-              <p class="card-about__text">
-                Find the space to let your heart expand with guided breath to movement.
-              </p>
+            <article>
+              <img class="photo" src="assets/about-col2.png" alt="Ornate dome ceiling with geometric patterns" width="763" height="1024" loading="lazy" />
+              <h3>return to your heart</h3>
+              <p>Find the space to let your heart expand with guided breath to movement.</p>
             </article>
-            <article class="card-about">
-              <div class="card-about__img">
-                <img
-                  src="assets/about-col3.png"
-                  alt="Bicycle leaning against a tree in the park"
-                  width="768"
-                  height="1024"
-                  loading="lazy"
-                />
-              </div>
-              <h3 class="card-about__title">Find Clarity in Everyday Life</h3>
-              <p class="card-about__text">
-                Yoga is a living practice that supports a deeper, more nourishing connection to ourselves and the world,
-                cultivating a sharper sense of clarity.
-              </p>
+            <article>
+              <img class="photo" src="assets/about-col3.png" alt="Bicycle leaning against a tree in the park" width="768" height="1024" loading="lazy" />
+              <h3>find clarity in everyday life</h3>
+              <p>Yoga is a living practice that supports a deeper, more nourishing connection to ourselves and the world, cultivating a sharper sense of clarity.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="practice" class="section section--practice">
-        <div class="wrap">
-          <h2 class="section__title">Practice</h2>
-          <div class="rule"></div>
-
-          <div class="panel panel--yellow panel--wide">
-            <img
-              src="assets/practice-yoga.png"
-              class="panel__hero-img"
-              width="1024"
-              height="545"
-              alt="Group resting on mats in a grassy meadow"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="panel panel--yellow panel--split" aria-labelledby="offerings-heading">
-            <div class="offerings__copy">
-              <h3 id="offerings-heading" class="panel__heading">Yoga Offerings</h3>
-              <p class="offerings__lede">Weekly in San Francisco&rsquo;s parks.</p>
-              <p class="offerings__note">
-                When and where each class meets is on the <a href="#events">calendar</a>&mdash;subscribe there to stay
-                in sync.
-              </p>
-            </div>
-            <div class="offerings__photo">
-              <img src="assets/offerings-feet.png" alt="Feet on grass after practice" loading="lazy" />
-            </div>
-          </div>
+      <section id="practice" class="screen practice" aria-labelledby="practice-heading">
+        <div class="inner rise">
+          <h2 class="serif" id="practice-heading">practice</h2>
+          <img class="photo" src="assets/practice-yoga.png" width="1024" height="545" alt="Group resting on mats in a grassy meadow" loading="lazy" />
+          <p>Weekly yoga in San Francisco&rsquo;s parks. When and where each class meets is on the <a href="#events">calendar</a>.</p>
         </div>
       </section>
 
-      <section id="events" class="section section--events">
-        <div class="wrap">
-          <h2 class="section__title">Events</h2>
-          <div class="rule"></div>
-          <p class="events__text">
-            Weekly outdoor yoga in San Francisco&rsquo;s parks. The calendar below has this week&rsquo;s time and
-            location&mdash;subscribe to get updates whenever the schedule changes.
-          </p>
+      <section id="events" class="screen events" aria-labelledby="events-heading">
+        <div class="inner rise">
+          <h2 class="serif" id="events-heading">this week in the park</h2>
+          <p class="soft" style="max-width:40ch;margin:22px auto 0">The calendar has this week&rsquo;s time and location. Subscribe to get updates whenever the schedule changes.</p>
 
           <div class="calendar">
             <div class="calendar__panel">
@@ -163,8 +99,7 @@
               <div class="calendar-sync" id="calendar-sync"></div>
               <div class="calendar-subscribe" id="calendar-subscribe" hidden>
                 <p class="calendar-subscribe__note">
-                  When you update the schedule in Google Calendar, everyone subscribed sees the new time and location
-                  automatically.
+                  When you update the schedule in Google Calendar, everyone subscribed sees the new time and location automatically.
                 </p>
               </div>
             </div>
@@ -174,17 +109,10 @@
         </div>
       </section>
 
-      <section id="contact" class="section section--contact">
-        <div class="wrap">
-          <div class="grid-contact">
-            <div class="contact__left">
-              <h2 class="contact__title">Let&rsquo;s Keep in Touch</h2>
-            </div>
-            <div class="contact__right">
-              <p class="contact__lede">
-                Sign up for email updates&mdash;and check the <a href="#events">calendar</a> for when and where classes
-                are happening each week.
-              </p>
+      <section id="contact" class="screen contact" aria-labelledby="contact-heading">
+        <div class="inner rise">
+          <h2 class="serif" id="contact-heading">let&rsquo;s keep in touch</h2>
+          <p class="soft">Sign up for email updates, and check the <a href="#events">calendar</a> for when and where classes are happening each week.</p>
               <div class="signup-form">
                 <div class="sib-form">
                   <div id="sib-form-container" class="sib-form-container">
@@ -263,58 +191,29 @@
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+
         </div>
       </section>
-
-      <footer class="footer">
-        <div class="wrap footer__grid">
-          <div class="footer__col">
-            <h3 class="footer__heading">About</h3>
-            <p>San Francisco, CA</p>
-          </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Contact</h3>
-            <p><a href="mailto:juliascott515@gmail.com">juliascott515@gmail.com</a></p>
-          </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Follow</h3>
-            <p class="footer__social">
-              <a
-                class="footer__icon-link"
-                href="https://www.instagram.com/memorylaneyoga/"
-                rel="noopener noreferrer"
-                target="_blank"
-                aria-label="Memory Lane Yoga on Instagram"
-              >
-                <svg class="footer__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
-                  />
-                </svg>
-              </a>
-              <a
-                class="footer__icon-link"
-                href="https://memorylan3.substack.com/"
-                rel="noopener noreferrer"
-                target="_blank"
-                aria-label="Memory Lane Yoga on Substack"
-              >
-                <svg class="footer__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"
-                  />
-                </svg>
-              </a>
-            </p>
-          </div>
-        </div>
-      </footer>
     </main>
 
+    <footer class="foot">
+      <ul>
+        <li><a href="mailto:juliascott515@gmail.com">juliascott515@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/memorylaneyoga/" rel="noopener noreferrer" target="_blank">instagram</a></li>
+        <li><a href="https://memorylan3.substack.com/" rel="noopener noreferrer" target="_blank">substack</a></li>
+      </ul>
+      san francisco
+    </footer>
+
+    <script>
+      {
+        const els = document.querySelectorAll(".rise");
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+          els.forEach((el) => io.observe(el));
+        } else els.forEach((el) => el.classList.add("in"));
+      }
+    </script>
     <script src="calendar-config.js"></script>
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
     <script src="calendar.js"></script>
