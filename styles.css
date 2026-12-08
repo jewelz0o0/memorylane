@@ -73,7 +73,6 @@ body[data-bg="foam"] .shade::after, body[data-bg="leaves"] .shade::after { opaci
 .about h2, .practice h2, .events h2, .contact h2 { font-size: clamp(40px, 6vw, 72px); }
 .story { max-width: 62ch; margin: 40px auto 0; text-align: left; font-size: 18px; }
 .story p { margin: 0 0 1.2em; }
-.story p:first-child { font-family: var(--serif); font-size: 24px; line-height: 1.45; }
 .story em { font-family: var(--serif); font-size: 1.12em; }
 .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin-top: 56px; text-align: left; }
 .ideas img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
