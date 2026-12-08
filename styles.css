@@ -60,6 +60,7 @@ body[data-bg="foam"] .shade::after, body[data-bg="leaves"] .shade::after { opaci
 
 /* Home */
 .open h1 { font-size: clamp(54px, 9vw, 124px); }
+.open h1.intro { font-size: clamp(32px, 4.6vw, 58px); font-style: italic; line-height: 1.2; max-width: 22ch; margin: 0 auto; }
 .open p { max-width: 36ch; margin: 30px auto 0; font-size: 20px; font-style: italic; font-family: var(--serif); }
 .down { display: block; margin: 56px auto 0; width: 1px; height: 56px; background: linear-gradient(var(--ink), transparent); animation: drip 3s ease-in-out infinite; }
 @keyframes drip { 0%, 100% { opacity: 0.2; transform: scaleY(0.6); transform-origin: top; } 50% { opacity: 0.9; transform: scaleY(1); } }

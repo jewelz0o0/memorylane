@@ -1,0 +1,8 @@
+/* Flower people cut from Julia's painting, drifting slowly down the page behind the words. */
+.screen,.foot{position:relative;z-index:1}
+.float{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.drop{position:absolute;top:0;left:var(--x);width:var(--w);animation:fall var(--t) linear var(--d) infinite;will-change:transform}
+.drop img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(5,20,35,.35));animation:sway var(--s) ease-in-out infinite alternate}
+@keyframes fall{from{transform:translateY(-40vh)}to{transform:translateY(130vh)}}
+@keyframes sway{from{transform:translateX(-28px) rotate(var(--r1))}to{transform:translateX(28px) rotate(var(--r2))}}
+@media (prefers-reduced-motion:reduce){.float{display:none}}

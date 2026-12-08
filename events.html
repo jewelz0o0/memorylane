@@ -31,6 +31,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
+  <link rel="stylesheet" href="flowers.css" />
   <link rel="stylesheet" href="menu.css" />
   </head>
 <body>
@@ -86,15 +87,6 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
   </div>
 </section>
 
-<style>
-.screen,.foot{position:relative;z-index:1}
-.float{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.drop{position:absolute;top:0;left:var(--x);width:var(--w);animation:fall var(--t) linear var(--d) infinite;will-change:transform}
-.drop img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(5,20,35,.35));animation:sway var(--s) ease-in-out infinite alternate}
-@keyframes fall{from{transform:translateY(-40vh)}to{transform:translateY(130vh)}}
-@keyframes sway{from{transform:translateX(-28px) rotate(var(--r1))}to{transform:translateX(28px) rotate(var(--r2))}}
-@media (prefers-reduced-motion:reduce){.float{display:none}}
-</style>
 <div class="float" id="float" aria-hidden="true"></div>
 
 <style>
@@ -126,9 +118,6 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 
 <script>
 {
-  // flower people cut from the painting, drifting slowly down the page
-  const drops=[["sun-flower",4,320,56,-6,-30,20,9],["violet-flower",66,300,64,-36,25,-18,11],["sun-flower",40,220,72,-52,15,-25,8],["violet-flower",14,240,60,-20,-20,30,10],["sun-flower",78,270,68,-46,30,-10,12]];
-  document.getElementById('float').innerHTML=drops.map(([f,x,w,t,d,r1,r2,sw])=>`<div class="drop" style="--x:${x}%;--w:clamp(${Math.round(w*.55)}px,${(w/5.5).toFixed(1)}vw,${w}px);--t:${t}s;--d:${d}s;--s:${sw}s;--r1:${r1}deg;--r2:${r2}deg"><img src="art/${f}.webp" alt=""></div>`).join('');
   const els=document.querySelectorAll('.rise');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
@@ -136,6 +125,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
   }else els.forEach(el=>el.classList.add('in'));
 }
 </script>
+  <script src="flowers.js"></script>
   <script src="menu.js"></script>
   </body>
 </html>
