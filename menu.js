@@ -54,11 +54,15 @@
     const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
     const s0 = r.width / D;
     set(false);
+    // 1) float to the middle at a size where the whole painting shows, 2) rest there, 3) swell to fill the page
+    const fit = (Math.min(innerWidth, innerHeight) * 0.72) / D;
     const grow = b.animate(
-      [{ transform: `translate(${dx}px,${dy}px) scale(${s0}) rotate(0deg)` },
-       { transform: `translate(${dx * 0.6}px,${dy * 0.6}px) scale(${s0 * 3}) rotate(-8deg)`, offset: 0.25 },
-       { transform: "translate(0,0) scale(1) rotate(4deg)" }],
-      { duration: 1100, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" });
+      [{ transform: `translate(${dx}px,${dy}px) scale(${s0}) rotate(0deg)`, easing: "cubic-bezier(.35,0,.25,1)" },
+       { transform: `translate(0,0) scale(${fit}) rotate(-4deg)`, offset: 0.38, easing: "ease-in-out" },
+       { transform: `translate(0,0) scale(${fit * 1.04}) rotate(2deg)`, offset: 0.52, easing: "ease-in-out" },
+       { transform: `translate(0,0) scale(${fit}) rotate(0deg)`, offset: 0.64, easing: "cubic-bezier(.6,0,.3,1)" },
+       { transform: "translate(0,0) scale(1) rotate(3deg)" }],
+      { duration: 3000, fill: "forwards" });
     grow.onfinish = () => {
       if (samePage) {
         if (url.hash) { const t = document.querySelector(url.hash); history.replaceState(null, "", url.hash); if (t) t.scrollIntoView({ behavior: "auto" }); else scrollTo(0, 0); }
